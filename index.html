@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Aml &amp; Esam — Wedding</title>
-  <meta name="description" content="دعوة زفاف Aml &amp; Esam — قاعة النور، مدينة نصر">
+  <title>Aml &amp; Essam — Wedding</title>
+  <meta name="description" content="دعوة زفاف Aml &amp; Essam — قاعة النور، مدينة نصر">
   <meta name="theme-color" content="#f7f1e6">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Aml &amp; Esam — Wedding">
+  <meta property="og:title" content="Aml &amp; Essam — Wedding">
   <meta property="og:description" content="Al Noor Hall, Nasr City, Cairo">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='68' font-size='64' text-anchor='middle' fill='%23b8924a' font-family='serif'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
 
@@ -155,6 +155,20 @@ i{font-style:normal}
 .music-btn[aria-pressed="false"]:not(:hover){animation:pulse 2.4s ease-in-out infinite}
 .music-btn[hidden]{display:none}
 
+
+/* ================= Scroll hint ================= */
+.scroll-hint{
+  position:fixed;left:0;right:0;bottom:max(20px,env(safe-area-inset-bottom));z-index:50;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  color:var(--gold);pointer-events:none;
+  opacity:0;transition:opacity .8s ease;
+}
+body.opened .scroll-hint:not(.gone){opacity:.9;transition-delay:1.6s}
+.scroll-hint.gone{opacity:0;transition:opacity .4s ease}
+.sh-text{font-family:var(--en);font-size:10px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;padding-left:.32em}
+.sh-arrow{width:14px;height:28px;animation:shArrow 2s ease-in-out infinite}
+@keyframes shArrow{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(7px);opacity:1}}
+
 /* ================= Invitation ================= */
 #invite{max-width:640px;margin:0 auto;padding:0 24px 40px;text-align:center}
 .sec{padding:64px 0;display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -223,7 +237,7 @@ i{font-style:normal}
         <div class="env-back"></div>
         <div class="env-card">
           <div class="env-card-inner">
-            <span class="mini-names" dir="ltr">Aml &amp; Esam</span>
+            <span class="mini-names" dir="ltr">Aml &amp; Essam</span>
           </div>
         </div>
         <div class="env-pocket"></div>
@@ -251,9 +265,8 @@ i{font-style:normal}
 
     <section class="sec hero">
       <p class="eyebrow reveal" style="--d:.1s">The Wedding Ceremony</p>
-      <h1 class="names reveal" style="--d:.3s" dir="ltr">Aml <span class="amp">&amp;</span> Esam</h1>
+      <h1 class="names reveal" style="--d:.3s" dir="ltr">Aml <span class="amp">&amp;</span> Essam</h1>
       <div class="ornament reveal" style="--d:.5s" aria-hidden="true"><span></span><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.5 3 5 6.4 5c2 0 3.5 1.1 4.3 2.6h2.6C14.1 6.1 15.6 5 17.6 5 21 5 23.1 8.5 21.6 11.9 19.5 16.4 12 21 12 21z"/></svg><span></span></div>
-      <div class="scroll-cue reveal" style="--d:.8s" aria-hidden="true"></div>
     </section>
 
     <section class="sec verse-sec">
@@ -279,9 +292,15 @@ i{font-style:normal}
 
     <footer class="sec closing">
       <div class="ornament reveal" aria-hidden="true"><span></span><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.5 3 5 6.4 5c2 0 3.5 1.1 4.3 2.6h2.6C14.1 6.1 15.6 5 17.6 5 21 5 23.1 8.5 21.6 11.9 19.5 16.4 12 21 12 21z"/></svg><span></span></div>
-      <p class="names small reveal" style="--d:.15s" dir="ltr">Aml <span class="amp">&amp;</span> Esam</p>
+      <p class="names small reveal" style="--d:.15s" dir="ltr">Aml <span class="amp">&amp;</span> Essam</p>
     </footer>
   </main>
+
+  <!-- ===== Scroll hint (shown only after the envelope opens, hidden on first scroll) ===== -->
+  <div id="scrollHint" class="scroll-hint" aria-hidden="true">
+    <span class="sh-text">Scroll to Discover</span>
+    <svg class="sh-arrow" viewBox="0 0 16 30" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1v26"/><path d="M2.5 21.5L8 27l5.5-5.5"/></svg>
+  </div>
 
   <script>
 (function () {
@@ -338,12 +357,25 @@ i{font-style:normal}
       invite.removeAttribute('aria-hidden');
       window.scrollTo(0, 0);
       initReveal();
+      initScrollHint();
     }, 3250);
   }
   envelope.addEventListener('click', openEnvelope);
   envelope.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnvelope(); }
   });
+
+  // ===== Scroll hint: appears after the envelope opens, disappears once scrolling starts =====
+  function initScrollHint() {
+    var hint = document.getElementById('scrollHint');
+    if (!hint) return;
+    function hide() {
+      if (window.pageYOffset < 6) return;
+      hint.classList.add('gone');
+      window.removeEventListener('scroll', hide);
+    }
+    window.addEventListener('scroll', hide, { passive: true });
+  }
 
   // ===== Reveal on scroll =====
   function initReveal() {
