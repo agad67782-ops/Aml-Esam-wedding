@@ -13,7 +13,7 @@
 - المسار نسبي (`audio/wedding-song.mp3`) فبيشتغل على Vercel زي ما بيشتغل محليًا.
 
 ## تغيير الموعد أو الرابط لاحقًا
-- الموعد: `script.js` → `new Date('2026-12-11T20:00:00+02:00')`
+- الموعد (15 يناير 2027): `script.js` → `EVENT_DATE`، والتاريخ المكتوب والتقويم في `index.html` و `script.js`
 - رابط الخريطة: `index.html` → زر OPEN LOCATION
 
 ## رفع النسخة الجديدة على Vercel
