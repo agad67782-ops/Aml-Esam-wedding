@@ -101,6 +101,11 @@ i{font-style:normal}
 .hero-date{font-weight:500;font-size:17px;letter-spacing:.2em;text-transform:uppercase}
 .hero-place{font-weight:300;font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:var(--soft);margin-top:4px}
 
+.hero-time{font-weight:400;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--mauve)}
+.hero-city{font-weight:300;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.time-en{font-weight:400;font-size:24px;letter-spacing:.14em;color:var(--plum)}
+.time-ar{font-weight:600;font-size:18px;color:var(--mauve)}
+
 /* ---------- Sections ---------- */
 main{text-align:center}
 .sec{max-width:620px;margin:0 auto;padding:84px 26px;display:flex;flex-direction:column;align-items:center;gap:16px}
@@ -167,6 +172,8 @@ main{text-align:center}
   .names{font-size:44px;margin-top:8px}
   .names .amp{margin:0}
   .rule{margin:8px 0}
+  .hero-date{font-size:15px}
+  .arch{padding-bottom:36px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
